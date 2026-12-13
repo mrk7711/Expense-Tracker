@@ -1,0 +1,22 @@
+name: expense_tracker
+description: Offline personal expense tracker
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  sqflite: ^2.3.3
+  sqflite_common_ffi_web: ^0.4.5
+  path: ^1.9.0
+  shared_preferences: ^2.2.3
+  intl: any
+  fl_chart: ^0.69.0
+  flutter_localizations:
+    sdk: flutter
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
