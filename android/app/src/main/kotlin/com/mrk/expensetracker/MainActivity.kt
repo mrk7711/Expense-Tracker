@@ -1,4 +1,4 @@
-package com.example.expense_tracker
+package com.mrk.expensetracker
 
 import io.flutter.embedding.android.FlutterActivity
 

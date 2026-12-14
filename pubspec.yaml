@@ -1,4 +1,4 @@
-name: expense_tracker
+name: expensetracker
 description: Offline personal expense tracker
 publish_to: none
 version: 1.0.0+1

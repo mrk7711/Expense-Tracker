@@ -3,7 +3,7 @@
 
 ## اجرا در وب
 ```sh
-flutter create --platforms=web,android --project-name expense_tracker .
+flutter create --platforms=web,android --project-name expensetracker .
 flutter pub get
 dart run sqflite_common_ffi_web:setup
 flutter run -d chrome --web-port=8080
