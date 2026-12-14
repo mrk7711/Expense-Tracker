@@ -15,9 +15,45 @@ workflows:
         script: |
           flutter pub get
 
-      - name: Build signed  APK
+      - name: Build optimized APKs
         script: |
           flutter build apk --release --split-per-abi
 
+      - name: Sign and verify all APKs
+        script: |
+          set -euo pipefail
+
+          BUILD_TOOLS=$(find "$ANDROID_SDK_ROOT/build-tools" \
+            -type f -name apksigner | sort | tail -n 1)
+
+          APKSIGNER="$BUILD_TOOLS"
+          ZIPALIGN="$(dirname "$APKSIGNER")/zipalign"
+
+          mkdir -p build/signed-apks
+
+          for APK in build/app/outputs/flutter-apk/*-release.apk; do
+
+            FILE_NAME=$(basename "$APK")
+
+            echo "Signing $FILE_NAME"
+
+            "$ZIPALIGN" -f -P 16 4 "$APK" \
+              "build/signed-apks/aligned-$FILE_NAME"
+
+            "$APKSIGNER" sign \
+              --ks "$CM_KEYSTORE_PATH" \
+              --ks-pass env:CM_KEYSTORE_PASSWORD \
+              --ks-key-alias "$CM_KEY_ALIAS" \
+              --key-pass env:CM_KEY_PASSWORD \
+              --out "build/signed-apks/$FILE_NAME" \
+              "build/signed-apks/aligned-$FILE_NAME"
+
+            rm "build/signed-apks/aligned-$FILE_NAME"
+
+            "$APKSIGNER" verify --verbose --print-certs \
+              "build/signed-apks/$FILE_NAME"
+
+          done
+
     artifacts:
-      - build/app/outputs/flutter-apk/*.apk
+      - build/signed-apks/*.apk
