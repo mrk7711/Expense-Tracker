@@ -80,24 +80,6 @@
 
 ---
 
-## 🛠 تکنولوژی‌های مورد استفاده
-
-| Technology | Usage |
-|---|---|
-| Flutter | Cross-platform development |
-| Dart | Programming language |
-| SQLite | Local database |
-| Shared Preferences | Application settings |
-| FL Chart | Financial charts |
-| Shamsi Date | Persian calendar |
-| Persian DateTime Picker | Persian date picker |
-| Excel | Spreadsheet export |
-| File Picker | Backup file selection |
-| File Saver | File export |
-| Material Design 3 | UI / UX |
-| Codemagic | CI/CD & Android builds |
-| GitHub | Version control |
-
 ## 📱 پلتفرم‌های پشتیبانی‌شده
 
 | Platform | Status |
@@ -109,69 +91,7 @@
 
 ---
 
-## 🚀 راه‌اندازی پروژه
-
-### پیش‌نیازها
-
-- Flutter SDK
-- Dart SDK
-- Android Studio یا VS Code
-- Git
-
-### نصب وابستگی‌ها
-
-```bash
-flutter pub get
-```
-
-### اجرای پروژه روی اندروید
-
-```bash
-flutter run
-```
-
-### اجرای نسخه وب
-
-```bash
-flutter run -d chrome
-```
-
-### ساخت نسخه Release اندروید
-
-```bash
-flutter build apk --release --split-per-abi
-```
-
-### ساخت نسخه وب
-
-```bash
-flutter build web --release
-```
-
-### تولید آیکون برنامه
-
-```bash
-dart run flutter_launcher_icons
-```
-
----
-
-## 📂 ساختار اصلی پروژه
-
-```text
-expensetracker/
-├── android/
-├── assets/
-│   └── icon/
-│       └── app_icon.png
-├── lib/
-│   └── main.dart
-├── web/
-├── pubspec.yaml
-├── codemagic.yaml
-└── README.md
-```
-
+##
 ## 📦 دانلود برنامه
 
 برای دریافت نسخه‌های منتشرشده پولینو، به بخش **Releases** همین Repository مراجعه کنید.
